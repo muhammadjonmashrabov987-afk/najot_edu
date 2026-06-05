@@ -1,0 +1,562 @@
+/* ─── Sidebar Module ─────────────────────────────────────────────────────────── */
+
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-w-mini);
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 18px;
+  min-height: var(--navbar-h);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.sidebar.collapsed .logo {
+  padding: 18px 0;
+  justify-content: center;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--text);
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+/* ── Switcher segments ── */
+.sidebarSegments {
+  display: flex;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 3px;
+  margin: 12px 14px 8px;
+  border: 1px solid var(--border);
+}
+
+.segmentBtn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 7px;
+  transition: all 0.15s var(--ease);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.segmentBtnActive {
+  background: var(--white);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+/* ── Collapse button ── */
+.toggleBtn {
+  position: absolute;
+  top: 44px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.toggleBtn:hover {
+  background: var(--bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.toggleIconFlipped {
+  display: flex;
+  transform: rotate(180deg);
+}
+
+/* ── Nav container ── */
+.nav {
+  flex: 1;
+  padding: 10px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Shared nav item ── */
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 2px 12px; /* capsule layout */
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+  white-space: nowrap;
+  text-decoration: none;
+  text-align: left;
+}
+
+.navItem:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.navItemActive {
+  background: var(--primary) !important;
+  color: var(--white) !important;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.18);
+}
+
+/* VIP badge */
+.vipBadge {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed .navItem {
+  padding: 11px 0;
+  justify-content: center;
+}
+
+.navIcon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Accordion wrapper ── */
+.accordionWrap {
+  position: relative;
+}
+
+/* Trigger button (inherits .navItem, just needs the flex space for chevron) */
+.accordionTrigger {
+  /* override: button needs explicit width */
+  width: 100%;
+}
+
+/* Rotating chevron */
+.accordionChevron {
+  display: flex;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordionChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ── Submenu (accordion body) ── */
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  /* Smooth open/close with max-height transition */
+  transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Background indent tray */
+  background: var(--bg);
+  border-left: 3px solid var(--border);
+  margin-left: 18px;
+  margin-right: 6px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.submenuOpen {
+  /* JS sets --submenu-h via inline style */
+  max-height: var(--submenu-h, 500px);
+}
+
+/* ── Submenu item ── */
+.subItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  height: 36px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.subItem:hover {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+.subItemActive {
+  color: var(--pink) !important;
+  background: var(--pink-bg) !important;
+  border-left-color: var(--pink) !important;
+  font-weight: 600;
+}
+
+.subIcon {
+  display: flex;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.subItemActive .subIcon {
+  opacity: 1;
+}
+
+.subLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Flyout tooltip (collapsed sidebar hover menu) ── */
+.accordionWrap {
+  position: relative;
+}
+
+.flyout {
+  /* Hidden by default, appears on hover of the entire accordionWrap */
+  position: absolute;
+  top: 0;
+  left: calc(100% + 4px);
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  z-index: 200;
+  padding: 6px 0;
+
+  /* Invisible until hovered */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* Show flyout when hovering the parent wrapper */
+.accordionWrap:hover .flyout {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.flyoutTitle {
+  padding: 6px 14px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.flyoutItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.flyoutItem:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.flyoutItemActive {
+  color: var(--pink) !important;
+  background: var(--pink-bg) !important;
+  font-weight: 600;
+}
+
+/* ── Bottom section ── */
+.bottom {
+  padding: 0 0 4px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Rebranded Obuna Expired Panel ── */
+.obunaExpired {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 12px;
+  padding: 14px 12px;
+  background: #fef2f2;
+  border: 1.5px solid #fee2e2;
+  border-radius: var(--radius-lg);
+}
+
+.obunaExpiredHeader {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.bellIconWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #fffbeb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.bellRedDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 1px solid #fffbeb;
+}
+
+.obunaExpiredTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.obunaExpiredTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.obunaExpiredDesc {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.obunaRenewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 0;
+  background: #ef4444;
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+}
+
+.obunaRenewBtn:hover {
+  background: #dc2626;
+}
+
+/* ── Logout ── */
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.13s;
+  white-space: nowrap;
+}
+.logoutBtn:hover { background: var(--red-bg); }
+
+.sidebar.collapsed .logoutBtn {
+  padding: 14px 0;
+  justify-content: center;
+}
+
+/* ─── Mobile: sidebar as drawer ── */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    z-index: 200;
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+    /* Allow submenu to scroll */
+    overflow-y: auto;
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+    width: var(--sidebar-w);
+  }
+
+  /* Never show flyout on mobile (tap, not hover) */
+  .flyout {
+    display: none;
+  }
+}
+
+/* ── Accordion / Flyout Toggle Classes ── */
+.flyoutOpen {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+}
+
+.navItemOpen {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-left: 3px solid var(--primary) !important;
+  padding-left: 11px !important; /* Adjust spacing for the 3px left border */
+}
+
+/* ── Floating Modal Submenu Panel ── */
+.modalPanel {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 12px;
+  bottom: 12px;
+  width: 250px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  z-index: 150;
+  animation: slideInRight 0.25s var(--ease) both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.modalPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalPanelTitle {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.modalPanelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modalPanelItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.12s var(--ease);
+  text-decoration: none;
+}
+
+.modalPanelItem:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.modalPanelItemActive {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  font-weight: 600;
+}

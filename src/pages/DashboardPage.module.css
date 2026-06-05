@@ -1,0 +1,44 @@
+/* ─── DashboardPage Module ───────────────────────────────────────────────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1400px;
+}
+
+/* ── Greeting ── */
+.greeting {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.greetingTitle {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.greetingSubtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Stats grid ── */
+.statsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ─── Responsive ── */
+@media (max-width: 900px) {
+  .greetingTitle { font-size: 22px; }
+}
+
+@media (max-width: 600px) {
+  .greetingTitle { font-size: 20px; }
+  .statsGrid { gap: 12px; }
+}

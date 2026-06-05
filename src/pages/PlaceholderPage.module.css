@@ -1,0 +1,13 @@
+/* ─── PlaceholderPage Module ─────────────────────────────────────────────────── */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  animation: fadeSlideUp 0.4s ease both;
+}
+.icon  { margin-bottom: 16px; }
+.title { font-size: 20px; font-weight: 600; color: var(--text);      margin-bottom: 8px; }
+.desc  { font-size: 14px; color: var(--text-muted); }
